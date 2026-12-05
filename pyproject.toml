@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gtnh-cloud-sync"
-version = "0.2.0"
+version = "0.4.0"
 description = "Automated backup tool for Prism Launcher / GTNH instances to Google Drive"
 readme = "README.md"
 authors = [
@@ -16,15 +16,29 @@ dependencies = [
     "google-auth-httplib2>=0.1.1",
     "google-auth-oauthlib>=1.1.0",
     "python-dotenv>=1.0.0",
+    "rich>=13.0.0",
 ]
 
 [project.optional-dependencies]
 dev = [
     "pytest>=8.0.0",
+    "ruff>=0.6.0",
 ]
 
 [project.scripts]
-gtnh = "cli:cli_entrypoint"
+gtnh = "gtnh_sync.cli:cli_entrypoint"
 
-[tool.setuptools]
-py-modules = ["sync", "cli", "prism"]
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
